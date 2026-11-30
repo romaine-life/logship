@@ -371,7 +371,7 @@ func (s *Shipper) check(app string, lines []byte, inPiece bool) bool {
 }
 
 // reportOdd writes a warning for each app that shipped non-standard lines, at most once
-// a minute each, so a writer off the standard is found in the pile (log-search
+// a minute each, so a writer off the standard is found in the pile (search logs
 // "non-standard lines shipped"). Nothing runs on a timer: a count not yet reported goes
 // with the first pass after its minute.
 func (s *Shipper) reportOdd() {
