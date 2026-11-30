@@ -13,11 +13,11 @@ It was at-home-tools' `logship` package until shared packages got repositories o
 ## Using it
 
 ```text
-require github.com/romaine-life/logship v0.1.0
+require forgejo.romaine.life/romaine-life/logship v0.1.0
 ```
 
 ```go
-import "github.com/romaine-life/logship"
+import "forgejo.romaine.life/romaine-life/logship"
 ```
 
 ## Testing
