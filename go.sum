@@ -1,8 +1,8 @@
-forgejo.romaine.life/romaine-life/netclient v0.1.2 h1:fftF7ok2udzLffgAbDJbH6T2ZOt9fU2khj+E8W3LeM0=
-forgejo.romaine.life/romaine-life/netclient v0.1.2/go.mod h1:kBy//rRAWIAPqiZIlO2yjVmu0fLRU7D/HU3olHbGRkI=
-forgejo.romaine.life/romaine-life/sessionnote v0.1.1 h1:WwtdrgNxSw/IS+5U363pPelFTJxNHYU8XXkQ9642ea8=
-forgejo.romaine.life/romaine-life/sessionnote v0.1.1/go.mod h1:YSkpBnSxw8oUxPZnBKZZX0ouHfHeb3LG+n1ftam+4Ms=
-github.com/romaine-life/logline v0.1.6 h1:/g0PVP/mMOp0+QS4tpX2hpywdR3zWKqdKjDj/z/WzDY=
-github.com/romaine-life/logline v0.1.6/go.mod h1:zJcP0wuqoC+eolAaPsbT7rD+Ia9tHkPLeAiFXuh6jbo=
+forgejo.romaine.life/ordos/logline v0.1.9 h1:iVjVSEXgVIlIZBRNdqkA56NC1By9nQm0U9eQGP09nHw=
+forgejo.romaine.life/ordos/logline v0.1.9/go.mod h1:Nbsi7M7EPLlWXjZbecM7C+/+Iv5UKj9hfRr6Rl/GYoE=
+forgejo.romaine.life/ordos/netclient v0.1.8 h1:7hq/hmX6U+ToQ9VpXC/NCKcrIdlW/dwXOwnb/6ZL0Sk=
+forgejo.romaine.life/ordos/netclient v0.1.8/go.mod h1:d3K1DYrHCyfyBMrhUV5hJvEAekpS631Lii8e1v9BMyc=
+forgejo.romaine.life/ordos/sessionnote v0.1.6 h1:uJ9eD4ConWNRTkFH44GyORkqseIrR+WZyKrvb2Eq3QA=
+forgejo.romaine.life/ordos/sessionnote v0.1.6/go.mod h1:Tkb8JPo2HPKZl9ghwQ/Q+KQ5rLOfc9TjZMD7grQelII=
 golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
 golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=

@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"forgejo.romaine.life/romaine-life/netclient"
-	"forgejo.romaine.life/romaine-life/sessionnote"
-	"github.com/romaine-life/logline"
+	"forgejo.romaine.life/ordos/logline"
+	"forgejo.romaine.life/ordos/netclient"
+	"forgejo.romaine.life/ordos/sessionnote"
 )
 
 type fixture struct {
