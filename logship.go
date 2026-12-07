@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
-	"forgejo.romaine.life/ordos/logline"
-	"forgejo.romaine.life/ordos/sessionnote"
+	"forgejo.romaine.life/ix/logline"
+	"forgejo.romaine.life/ix/sessionnote"
 )
 
 const (
