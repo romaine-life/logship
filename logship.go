@@ -37,7 +37,10 @@ const (
 	oddEvery = time.Minute
 )
 
-// Source is one app's log files.
+// Source is one app's log files, or several apps' when its pattern names each file's app by
+// a folder: a `*` standing for a whole folder, as the world's log folder does
+// (`%LOCALAPPDATA%\ordos\logs\*\*.log`, kb world-owns-every-log), ships each file under the
+// name of the folder it matched there, not App.
 type Source struct {
 	App  string `json:"app"`
 	Path string `json:"path"` // A file, or a pattern for several.
@@ -174,8 +177,21 @@ func (s *Shipper) Ship() error {
 	return failed
 }
 
+// AppOf is the app a file src's pattern matched ships under: the folder the pattern's first
+// whole-folder `*` matched, or src.App when the pattern has none.
+func AppOf(src Source, file string) string {
+	pattern := strings.Split(filepath.Clean(src.Path), string(filepath.Separator))
+	parts := strings.Split(filepath.Clean(file), string(filepath.Separator))
+	for i, part := range pattern[:max(len(pattern)-1, 0)] {
+		if part == "*" && len(parts) == len(pattern) && parts[i] != "" {
+			return parts[i]
+		}
+	}
+	return src.App
+}
+
 func (s *Shipper) shipFile(src Source, file string) error {
-	app := src.App
+	app := AppOf(src, file)
 	in, err := os.Open(file)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil

@@ -478,6 +478,34 @@ func TestAThirdPartySourceIsNotChecked(t *testing.T) {
 	}
 }
 
+func TestAFolderPatternShipsEachFileUnderItsFolder(t *testing.T) {
+	f := newFixture(t)
+	c := f.s.Config
+	c.Sources = []Source{{App: "ordos", Path: filepath.Join(f.dir, "logs", "*", "*.log")}}
+	f.reopen(c)
+	for _, app := range []string{"tuner", "spt"} {
+		if err := os.MkdirAll(filepath.Join(f.dir, "logs", app), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.log(filepath.Join("logs", "tuner", "tuner.log"), "tuning\n")
+	f.log(filepath.Join("logs", "spt", "spt.log"), "playing\n")
+	f.ship()
+	if f.pile() != "playing\n" {
+		t.Fatalf("spt's folder ships as spt: %q", f.pile())
+	}
+	b, _ := os.ReadFile(filepath.Join(f.share, "upstairspc", "tuner", day))
+	if string(b) != "tuning\n" {
+		t.Fatalf("tuner's folder ships as tuner: %q", b)
+	}
+	if _, err := os.Stat(filepath.Join(f.share, "upstairspc", "ordos")); err == nil {
+		t.Fatal("nothing ships under the source's own name")
+	}
+	if got := AppOf(Source{App: "fzt", Path: filepath.Join("C:", "x", "*.log")}, filepath.Join("C:", "x", "a.log")); got != "fzt" {
+		t.Fatalf("a pattern without a folder `*` keeps its app: %q", got)
+	}
+}
+
 func TestALineInPiecesIsNotJudged(t *testing.T) {
 	f := newFixture(t)
 	read := f.reports()
