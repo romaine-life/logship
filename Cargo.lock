@@ -23,7 +23,7 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 [[package]]
 name = "gojson"
 version = "0.1.4"
-source = "git+https://forgejo.romaine.life/ix/gojson?tag=v0.1.6#a33f0ee88885033f262f58afb802794947237ffa"
+source = "git+https://forgejo.romaine.life/ix/gojson#a33f0ee88885033f262f58afb802794947237ffa"
 dependencies = [
  "base64",
  "gostrings",
@@ -34,7 +34,7 @@ dependencies = [
 [[package]]
 name = "gopath"
 version = "0.1.6"
-source = "git+https://forgejo.romaine.life/ix/gopath?tag=v0.1.8#adf59815feded052b31ac92103dd90f212ab4d29"
+source = "git+https://forgejo.romaine.life/ix/gopath#adf59815feded052b31ac92103dd90f212ab4d29"
 dependencies = [
  "gostrings",
  "windows-sys",

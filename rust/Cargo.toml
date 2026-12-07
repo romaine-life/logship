@@ -9,9 +9,9 @@ publish = false
 
 [dependencies]
 # Config written and at-update's records read as Go's encoding/json does.
-gojson = { git = "https://forgejo.romaine.life/ix/gojson", tag = "v0.1.6" }
+gojson = { git = "https://forgejo.romaine.life/ix/gojson" }
 # Go's filepath.Join and Glob over at-update's registered folder.
-gopath = { git = "https://forgejo.romaine.life/ix/gopath", tag = "v0.1.8" }
+gopath = { git = "https://forgejo.romaine.life/ix/gopath" }
 serde = { version = "1.0.229", features = ["derive"] }
 
 [target.'cfg(windows)'.dependencies]
