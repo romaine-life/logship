@@ -39,7 +39,7 @@ const (
 
 // Source is one app's log files, or several apps' when its pattern names each file's app by
 // a folder: a `*` standing for a whole folder, as the world's log folder does
-// (`%LOCALAPPDATA%\ordos\logs\*\*.log`, kb world-owns-every-log), ships each file under the
+// (`%LOCALAPPDATA%\ix\logs\*\*.log`, kb world-owns-every-log), ships each file under the
 // name of the folder it matched there, not App.
 type Source struct {
 	App  string `json:"app"`
