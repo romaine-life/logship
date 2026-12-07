@@ -1,17 +1,11 @@
-//! logship in Rust: the Go package's behaviour arrives here a part at a time, each part
-//! compared with the Go before it lands (ATT-93, ATT-52). The Go package beside it stays until
-//! its last Go user has converted.
-//!
-//! This part is what home-sync takes (HOMECFG-266): `Source` and `Config`, which home-sync
-//! writes for log-ship as Go's `json.MarshalIndent` writes them, and `registered`, the logs
-//! each installed app declares in at-update's records, with `expand`. The shipper, its
-//! watcher and its status come in a later part.
+//! logship: what home-sync and log-ship share about the pile of app logs on the NAS.
+//! `Source` and `Config`, which home-sync writes for log-ship as Go's `json.MarshalIndent`
+//! wrote them, and `registered`, the logs each installed app declares in at-update's records,
+//! with `expand` (HOMECFG-266). The shipper, its watcher and its status are log-ship's own
+//! (LOGSHIP-2).
 
 #[cfg(windows)]
 mod sources;
-
-#[cfg(all(test, windows))]
-mod compare;
 
 #[cfg(windows)]
 pub use sources::{expand, registered};
